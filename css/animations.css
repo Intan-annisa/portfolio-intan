@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Subtle Entrance Animations & Reduced Motion Support
+   ========================================================================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeUp 0.6s ease both;
+}
+
+.fade-in-delay {
+  animation: fadeUp 0.6s 0.12s ease both;
+}
+
+.fade-in-delay-two {
+  animation: fadeUp 0.6s 0.22s ease both;
+}
+
+/* Scroll reveal enhancement (applied via JS) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
